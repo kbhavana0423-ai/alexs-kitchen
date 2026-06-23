@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex's Kitchen — Chinese Restaurant, Himayatnagar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --red: #C8402A;
+    --red-dark: #8B1A0A;
+    --gold: #E8894A;
+    --cream: #FDF6EE;
+    --ink: #1A0A00;
+    --ink-light: #3D1E0A;
+    --muted: #8B7355;
+    --border: rgba(200,64,42,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2.5rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+  }
+  .logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-reserve {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-reserve:hover { background: var(--red-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 80px 2.5rem 60px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '筷子';
+    position: absolute;
+    font-size: 220px;
+    color: rgba(255,255,255,0.02);
+    top: -20px;
+    right: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .btn-red {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 14px 32px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); }
+
+  .hero-pills {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pill-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+  }
+  .pill-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .pill-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    align-self: center;
+  }
+
+  /* RIBBON */
+  .ribbon {
+    background: var(--red);
+    padding: 10px 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 2.5rem;
+  }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  /* MENU */
+  .menu-wrapper {
+    background: var(--ink);
+    padding: 60px 2.5rem;
+  }
+  .menu-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .menu-inner .section-eyebrow { color: var(--gold); }
+  .menu-inner h2 { color: #fff; }
+
+  .menu-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .menu-col-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(232,137,74,0.3);
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .item-name { font-size: 14px; color: rgba(255,255,255,0.85); }
+  .item-desc { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+  .item-price { font-size: 14px; color: var(--gold); white-space: nowrap; margin-left: 12px; }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .review-stars { color: var(--gold); font-size: 13px; margin-bottom: 10px; }
+  .review-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .review-author { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+  /* INFO */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .info-box {
+    background: var(--ink);
+    padding: 1.5rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .info-box-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .info-line { font-size: 13px; line-height: 1.8; }
+  .info-line a { color: var(--gold); text-decoration: none; }
+
+  /* MAP PLACEHOLDER */
+  .map-area {
+    background: var(--ink-light);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0D0500;
+    color: rgba(255,255,255,0.25);
+    text-align: center;
+    padding: 2rem;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  footer span { color: var(--gold); }
+
+  hr.section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    .section { padding: 40px 1.2rem; }
+    .menu-wrapper { padding: 40px 1.2rem; }
+    .hero { padding: 60px 1.2rem 40px; }
+    .hero-pills { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Alex's <span>Kitchen</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+  <button class="nav-reserve" onclick="window.location='tel:+918688646434'">📞 Call Now</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Himayatnagar · Hyderabad · Since Forever</div>
+  <h1>Old-School Chinese,<br><em>Done Right.</em></h1>
+  <p class="hero-sub">Flavourful Indo-Chinese that's stood the test of time — and earned every one of those 4,599 reviews.</p>
+  <div class="hero-btns">
+    <button class="btn-red" onclick="window.location='tel:+918688646434'">📞 Reserve a Table</button>
+    <button class="btn-ghost" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu ↓</button>
+  </div>
+  <div class="hero-pills">
+    <div class="pill">
+      <div class="pill-num">4.0★</div>
+      <div class="pill-label">Google Rating</div>
+    </div>
+    <div class="pill-divider"></div>
+    <div class="pill">
+      <div class="pill-num">4,599</div>
+      <div class="pill-label">Reviews</div>
+    </div>
+    <div class="pill-divider"></div>
+    <div class="pill">
+      <div class="pill-num">₹200–400</div>
+      <div class="pill-label">For Two</div>
+    </div>
+    <div class="pill-divider"></div>
+    <div class="pill">
+      <div class="pill-num">12–10:30</div>
+      <div class="pill-label">Open Daily</div>
+    </div>
+  </div>
+</div>
+
+<!-- RIBBON -->
+<div class="ribbon">Open Every Day · 12:00 PM – 10:30 PM · Dine-in &amp; Takeaway</div>
+
+<!-- MENU -->
+<div class="menu-wrapper" id="menu">
+  <div class="menu-inner">
+    <div class="section-eyebrow">What We Serve</div>
+    <h2>Our Menu</h2>
+    <div class="menu-cols">
+
+      <div>
+        <div class="menu-col-title">Starters</div>
+        <div class="menu-item">
+          <div><div class="item-name">Chicken Drumsticks</div><div class="item-desc">Crowd favourite — crispy &amp; spiced</div></div>
+          <div class="item-price">₹220</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="item-name">Chicken 65</div><div class="item-desc">Juicy, bold, classic</div></div>
+          <div class="item-price">₹190</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="item-name">Egg Spring Rolls</div><div class="item-desc">Golden crispy rolls</div></div>
+          <div class="item-price">₹120</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="item-name">Paneer 65</div><div class="item-desc">Soft paneer, bold spices</div></div>
+          <div class="item-price">₹160</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="item-name">Veg Spring Rolls</div><div class="item-desc">Light &amp; crispy</div></div>
+          <div class="item-price">₹100</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="menu-col-title">Soups</div>
+        <div class="menu-item">
+          <div><div class="item-name">Manchow Soup (Chicken)</div><div class="item-desc">Hot, thick &amp; comforting</div></div>
+          <div class="item-price">₹110</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="item-name">Manchow Soup (Veg)</div><div class="item-desc">Classic favourite</div></div>
+          <div class="item-price">₹90</div>
+        </div>
+        <div class="menu-col-title" style="margin-top:1.2rem;">Mains</div>
+        <div class="menu-item">
+          <div><div class="item-name">Mixed Noodles</div><div class="item-desc">Chef's special blend</div></div>
+          <div class="item-price">₹180</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="item-name">Schezwan Chicken Rice</div><div class="item-desc">Spicy Sichuan style</div></div>
+          <div class="item-price">₹210</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="item-name">Veg Fried Rice</div><div class="item-desc">Wok-tossed, light &amp; fresh</div></div>
+          <div class="item-price">₹150</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="section" id="reviews">
+  <div class="section-eyebrow">What People Say</div>
+  <h2>Customer Reviews</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"One of those old-school Chinese restaurants that has stood the test of time. The food was quite delicious — you can immediately sense why it's so popular among regulars."</div>
+      <div class="review-author">— Verified Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-text">"The place is very small, simple and cozy with ambience depicting Chinese culture. Food was flavourful and they've Indianised it just right. Really good and will visit again."</div>
+      <div class="review-author">— Verified Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-text">"Old school food and it was tasty. Staff was courteous, food was quick and cheap. Been there for long in Hyderabad — a true classic."</div>
+      <div class="review-author">— Verified Google Review</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- VISIT -->
+<div class="section" id="visit">
+  <div class="section-eyebrow">Find Us</div>
+  <h2>Visit Alex's Kitchen</h2>
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="info-box-label">📍 Address</div>
+      <div class="info-line">Ground Floor, Anasuya Complex<br>3-6-10, Liberty Rd, Chandra Nagar<br>Himayatnagar, Hyderabad – 500029</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label">📞 Contact</div>
+      <div class="info-line">
+        <a href="tel:+918688646434">+91 86886 46434</a><br><br>
+        WhatsApp or Call<br>to check availability
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label">🕐 Hours</div>
+      <div class="info-line">
+        Monday – Sunday<br>
+        12:00 PM – 10:30 PM<br><br>
+        <span style="color:#4ade80; font-size:12px;">● Open All Days</span>
+      </div>
+    </div>
+  </div>
+  <div class="map-area">
+    📍 Himayatnagar, Hyderabad — <a href="https://maps.google.com/?q=Alex's+Kitchen+Himayatnagar+Hyderabad" target="_blank" style="color:#E8894A; text-decoration:none; margin-left:8px;">Open in Google Maps →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 <span>Alex's Kitchen</span> · Himayatnagar, Hyderabad · All rights reserved
+</footer>
+
+</body>
+</html>
